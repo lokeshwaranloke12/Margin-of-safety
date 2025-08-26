@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Break-Even Analysis</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f4f6f9;
+    }
+    h2 {
+      text-align: center;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: #007bff;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eef;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Break-Even Analysis</h2>
+    <label>Fixed Cost (₹):</label>
+    <input type="number" id="fixedCost" placeholder="Enter fixed cost">
+
+    <label>Variable Cost per Unit (₹):</label>
+    <input type="number" id="variableCost" placeholder="Enter variable cost per unit">
+
+    <label>Selling Price per Unit (₹):</label>
+    <input type="number" id="sellingPrice" placeholder="Enter selling price per unit">
+
+    <label>Units Sold:</label>
+    <input type="number" id="unitsSold" placeholder="Enter number of units sold">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="output"></div>
+  </div>
+
+  <script>
+    function calculate() {
+      let fixedCost = parseFloat(document.getElementById('fixedCost').value);
+      let variableCost = parseFloat(document.getElementById('variableCost').value);
+      let sellingPrice = parseFloat(document.getElementById('sellingPrice').value);
+      let unitsSold = parseFloat(document.getElementById('unitsSold').value);
+
+      if (isNaN(fixedCost) || isNaN(variableCost) || isNaN(sellingPrice) || isNaN(unitsSold)) {
+        document.getElementById('output').innerHTML = "⚠️ Please fill all fields!";
+        return;
+      }
+
+      let contribution = sellingPrice - variableCost;
+      if (contribution <= 0) {
+        document.getElementById('output').innerHTML = "❌ Selling price must be greater than variable cost!";
+        return;
+      }
+
+      let breakEvenPoint = fixedCost / contribution;
+      let totalRevenue = sellingPrice * unitsSold;
+      let totalCost = fixedCost + (variableCost * unitsSold);
+      let profitLoss = totalRevenue - totalCost;
+      let marginOfSafety = ((unitsSold - breakEvenPoint) / unitsSold) * 100;
+
+      let result = `
+        <b>Break-Even Point:</b> ${breakEvenPoint.toFixed(2)} units <br>
+        <b>Total Revenue:</b> ₹${totalRevenue.toFixed(2)} <br>
+        <b>Total Cost:</b> ₹${totalCost.toFixed(2)} <br>
+        <b>Profit/Loss:</b> ₹${profitLoss.toFixed(2)} (${profitLoss >= 0 ? "Profit" : "Loss"}) <br>
+        <b>Margin of Safety:</b> ${marginOfSafety.toFixed(2)}%
+      `;
+
+      document.getElementById('output').innerHTML = result;
+    }
+  </script>
+
+</body>
+</html>
